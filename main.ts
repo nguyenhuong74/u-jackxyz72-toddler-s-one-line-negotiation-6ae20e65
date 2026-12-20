@@ -27,9 +27,15 @@ import { join } from "node:path";
 const LINE =
   "I'm not tired, my eyes are just practicing sleeping while you read again.";
 
-// Validate: exactly one line, 1–120 characters.
+// Validate: exactly one line, 1–120 characters, no URLs or account names.
 if (LINE.includes("\n") || LINE.includes("\r")) {
   throw new Error("Entry must be a single line (no newline characters).");
+}
+if (/https?:\/\//i.test(LINE) || /\bwww\./i.test(LINE)) {
+  throw new Error("Entry must not contain a URL (http://, https://, or www.).");
+}
+if (/@[A-Za-z0-9_]+/.test(LINE)) {
+  throw new Error("Entry must not contain an @account-name.");
 }
 const charCount = [...LINE].length;
 if (charCount < 1 || charCount > 120) {
